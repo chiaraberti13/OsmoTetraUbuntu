@@ -22,6 +22,28 @@
 - gestione controllata delle configurazioni;
 - log, risoluzione dei problemi e disinstallazione documentati.
 
+## 🗺️ Diagramma dell’architettura
+
+```mermaid
+flowchart TD
+    accTitle: Architettura di OsmoTetraUbuntu
+    accDescr: L’operatore può aprire la sola vista dello spettro. La modalità monitor usa lo stesso ricevitore GNU Radio e invia la sua uscita al decoder TETRA e a telive.
+    cmd["osmotetra"] --> panel["Pannello di controllo PyQt5"]
+    cmd --> start["avvia.sh"]
+    hw["Ricevitore SDR"] --> flow["GNU Radio · osmotetra_rx.py"]
+    start --> flow
+    flow --> spectrum["Vista dello spettro"]
+    flow --> decode["Decoder TETRA"]
+    decode --> mon["Monitor telive"]
+
+    classDef core fill:#23313a,stroke:#7193a7,color:#f4f7f8;
+    classDef output fill:#2b3035,stroke:#8b959e,color:#f4f7f8;
+    class start,flow,decode core;
+    class spectrum,mon output;
+```
+
+L’operatore può aprire la sola vista dello spettro. La modalità monitor usa lo stesso ricevitore GNU Radio e invia la sua uscita al decoder TETRA e a telive.
+
 ## Avvio rapido
 
 ```bash

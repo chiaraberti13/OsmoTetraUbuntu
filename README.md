@@ -22,6 +22,28 @@
 - controlled configuration management;
 - documented logs, troubleshooting and uninstall flow.
 
+## 🗺️ Architecture Diagram
+
+```mermaid
+flowchart TD
+    accTitle: Architecture of OsmoTetraUbuntu
+    accDescr: The operator can open the spectrum display on its own. Monitor mode uses the same GNU Radio receiver and passes its output to the TETRA decoder and telive.
+    cmd["osmotetra"] --> panel["PyQt5 control panel"]
+    cmd --> start["avvia.sh"]
+    hw["SDR receiver"] --> flow["GNU Radio · osmotetra_rx.py"]
+    start --> flow
+    flow --> spectrum["Spectrum display"]
+    flow --> decode["TETRA decoder"]
+    decode --> mon["telive monitor"]
+
+    classDef core fill:#23313a,stroke:#7193a7,color:#f4f7f8;
+    classDef output fill:#2b3035,stroke:#8b959e,color:#f4f7f8;
+    class start,flow,decode core;
+    class spectrum,mon output;
+```
+
+The operator can open the spectrum display on its own. Monitor mode uses the same GNU Radio receiver and passes its output to the TETRA decoder and telive.
+
 ## Quick start
 
 ```bash
